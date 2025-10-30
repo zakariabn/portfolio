@@ -21,8 +21,8 @@ export default function NavLink({
   const isActive = pathname === href;
 
   const defaultClasses = isActive
-    ? "text-blue-600 font-semibold"
-    : "text-gray-700 hover:text-blue-500";
+    ? "text-primary font-semibold"
+    : "text-foreground hover:text-primary/70";
 
   const finalClass = cn(
     "transition-colors duration-200",

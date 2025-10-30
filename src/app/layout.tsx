@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Great_Vibes, Outfit } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "./providers/theme.provider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+export const outfit = Outfit({
   subsets: ["latin"],
+  variable: "--font-outfit",
+  weight: ["200", "300", "400", "600"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+export const greatVibes = Great_Vibes({
   subsets: ["latin"],
+  variable: "--font-great-vibes",
+  weight: ["400"], // Great Vibes has only one weight
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio | Zakaria",
+  title: "Home | zakaria.portfolio",
   description: "This is portfolio website of Zakaria Bin Nizam",
 };
 
@@ -23,11 +26,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en'>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html lang='en' suppressHydrationWarning>
+      <body className={`${outfit.className} font-light antialiased`}>
+        <ThemeProvider
+          attribute='class'
+          defaultTheme='system'
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
